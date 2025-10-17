@@ -1,6 +1,7 @@
 import {type InitData, parse, validate} from '@telegram-apps/init-data-node';
 import express, {type ErrorRequestHandler, type RequestHandler, type Response,} from 'express';
 import cors from 'cors';
+import {configDotenv} from "dotenv";
 
 /**
  * Sets init data in the specified Response object.
@@ -79,9 +80,9 @@ const defaultErrorMiddleware: ErrorRequestHandler = (err, _req, res) => {
         error: err.message,
     });
 };
-
+configDotenv()
 // Your secret bot token.
-const token = 'REDACTED_TELEGRAM_BOT_TOKEN';
+const token = process.env["BOT_TOKEN"];
 
 // Create an Express applet and start listening to port 3000.
 const app = express();
