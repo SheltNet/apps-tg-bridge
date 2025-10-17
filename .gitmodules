@@ -1,0 +1,4 @@
+[submodule "apps-page"]
+	path = apps-page
+	url = git@github.com:SheltNet/apps-page.git
+	branch = master
