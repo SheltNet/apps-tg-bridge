@@ -10,7 +10,7 @@ FROM node:lts-slim
 
 ENV NODE_ENV=production \
     IS_DOCKER=true \
-    HTTP_PORT = 3000
+    HTTP_PORT=3000
 
 EXPOSE $HTTP_PORT
 
