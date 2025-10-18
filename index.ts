@@ -3,6 +3,7 @@ import express, {type ErrorRequestHandler, type RequestHandler, type Response,} 
 import {configDotenv} from "dotenv";
 import axios from "axios";
 import cors from "cors";
+import { retrieveRawInitData } from "@telegram-apps/sdk";
 
 function setInitData(res: Response, initData: InitData): void {
     res.locals.initData = initData;
@@ -72,3 +73,31 @@ app.get('/sub', getSubMiddleware);
 app.use(defaultErrorMiddleware);
 
 app.listen(parseInt(process.env.PORT || "3000"));
+
+
+async function loadTelegramUser() {
+    const initDataRaw = retrieveRawInitData();
+    console.log('initDataRaw', initDataRaw)
+
+    try {
+        // const userResponse = await axios.get(
+        //     import.meta.env.VITE_BRIDGE_URL,
+        //     {headers: {"Authorization": `tma ${initDataRaw}`}}
+        // );
+        // console.log('userResponse', userResponse);
+        //
+        // const subResponse = await axios.get(
+        //     `${import.meta.env.VITE_BRIDGE_URL}/sub`,
+        //     {headers: {"Authorization": `tma ${initDataRaw}`}}
+        // );
+        // console.log(subResponse);
+
+        // state.panel = {subscriptionUrl: subResponse.data};
+
+        // const data = userResponse.data;
+        // const user = data.user;
+        // setTelegramUser(user);
+    } catch (e) {
+        console.error(e);
+    }
+}
