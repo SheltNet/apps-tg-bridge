@@ -13,8 +13,8 @@
     "typescript": "^5"
   },
   "dependencies": {
-    "@telegram-apps/init-data-node": "^2.0.10",
-    "@telegram-apps/sdk": "^3.11.8",
+    "@tma.js/init-data-node": "^2.0.3",
+    "@tma.js/sdk": "^3.0.8",
     "@types/cors": "^2.8.19",
     "axios": "^1.12.2",
     "cors": "^2.8.5",
