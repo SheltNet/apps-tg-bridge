@@ -1,21 +1,29 @@
-FROM node:lts AS builder
+# ---- build ----
+FROM node:20-alpine AS build
+WORKDIR /app
 
-WORKDIR /usr/src/app
 COPY package*.json ./
 RUN npm ci
+
+COPY webapp/package*.json ./webapp/
+RUN cd webapp && npm ci
+
 COPY . .
-RUN npm run build
+RUN npm run build:client
+RUN npm run build:server
 
-FROM node:lts-slim
-
+# ---- runtime ----
+FROM node:20-alpine AS runner
+WORKDIR /app
 ENV NODE_ENV=production \
     IS_DOCKER=true \
     HTTP_PORT=3000
 
-EXPOSE $HTTP_PORT
+COPY --from=build /app/webapp/dist ./dist
+COPY --from=build /app/server/dist ./server/dist
 
-WORKDIR /usr/src/app
 COPY package*.json ./
-RUN npm ci --production
-COPY --from=builder /usr/src/app/dist ./dist
-CMD [ "node", "dist/index.js" ]
+RUN npm ci --omit=dev
+
+EXPOSE $HTTP_PORT
+CMD ["node", "server/dist/server.js"]
