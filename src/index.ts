@@ -3,7 +3,7 @@ import {configDotenv} from "dotenv";
 import axios from "axios";
 import * as path from "node:path";
 import * as fs from "node:fs";
-import {AppState} from "./apps-page/src/models";
+import {AppState} from "../apps-page/src/models.ts";
 import {InitData} from "@tma.js/sdk";
 import {parse, validate} from "@tma.js/init-data-node";
 
