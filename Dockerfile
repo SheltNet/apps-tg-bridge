@@ -5,7 +5,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 
-COPY webapp/package*.json ./webapp/
+COPY apps-page/package*.json ./webapp/
 RUN cd webapp && npm ci
 
 COPY . .
