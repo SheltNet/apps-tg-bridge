@@ -1,9 +1,11 @@
-import {type InitData, parse, validate} from '@telegram-apps/init-data-node';
-import express, {type ErrorRequestHandler, type RequestHandler, type Response,} from 'express';
+import express, {type RequestHandler, type Response,} from 'express';
 import {configDotenv} from "dotenv";
 import axios from "axios";
-import cors from "cors";
-import { retrieveRawInitData } from "@telegram-apps/sdk";
+import * as path from "node:path";
+import * as fs from "node:fs";
+import {AppState} from "./apps-page/src/models";
+import {InitData} from "@tma.js/sdk";
+import {parse, validate} from "@tma.js/init-data-node";
 
 function setInitData(res: Response, initData: InitData): void {
     res.locals.initData = initData;
@@ -52,52 +54,47 @@ const getSubMiddleware: RequestHandler = async (req, res, next) => {
     res.send(subUrl);
 };
 
-const defaultErrorMiddleware: ErrorRequestHandler = (err, _req, res) => {
-    res.status(500).json({
-        error: err.message,
-    });
-};
-
 configDotenv()
 const token = process.env.BOT_TOKEN;
 const app = express();
 
-app.use(cors({
-    origin: `${process.env.APPS_URL}`,
-    allowedHeaders: ['*'],
-    methods: ['GET', 'OPTIONS'],
-}))
-app.use(authMiddleware);
-app.get('/', showInitDataMiddleware);
-app.get('/sub', getSubMiddleware);
-app.use(defaultErrorMiddleware);
+const distDir = path.resolve("apps-page/dist");
+const mainPageTemplate = () => fs.readFileSync(path.join(distDir, "index.html"), "utf-8");
+const redirectTemplate = () => fs.readFileSync(path.join(distDir, "redirect", "index.html"), "utf-8");
+const configFile = () => fs.readFileSync('./data/app-config.json');
 
-app.listen(parseInt(process.env.PORT || "3000"));
-
-
-async function loadTelegramUser() {
-    const initDataRaw = retrieveRawInitData();
-    console.log('initDataRaw', initDataRaw)
-
-    try {
-        // const userResponse = await axios.get(
-        //     import.meta.env.VITE_BRIDGE_URL,
-        //     {headers: {"Authorization": `tma ${initDataRaw}`}}
-        // );
-        // console.log('userResponse', userResponse);
-        //
-        // const subResponse = await axios.get(
-        //     `${import.meta.env.VITE_BRIDGE_URL}/sub`,
-        //     {headers: {"Authorization": `tma ${initDataRaw}`}}
-        // );
-        // console.log(subResponse);
-
-        // state.panel = {subscriptionUrl: subResponse.data};
-
-        // const data = userResponse.data;
-        // const user = data.user;
-        // setTelegramUser(user);
-    } catch (e) {
-        console.error(e);
-    }
+function safeJson(obj: any) {
+    return JSON.stringify(obj)
+        .replace(/</g, "\\u003c")
+        .replace(/>/g, "\\u003e")
+        .replace(/&/g, "\\u0026")
+        .replace(/\u2028/g, "\\u2028")
+        .replace(/\u2029/g, "\\u2029");
 }
+
+app.use("/assets", express.static(path.join(distDir, "assets"), {immutable: true, maxAge: "1y"}));
+app.use("/lang", express.static(path.join(distDir, "lang"), {immutable: true, maxAge: "1y"}));
+app.get("/", async (req, res, next) => {
+    try {
+        const state: AppState = JSON.parse(configFile().toString());
+        const bootstrap = `<script id="__STATE__" type="application/json">${safeJson(state)}</script>`;
+        const html = mainPageTemplate().replace("<!--STATE-->", bootstrap);
+        res.setHeader("Cache-Control", "private, no-store");
+        res.type("html").send(html);
+    } catch (e) {
+        next(e);
+    }
+});
+
+app.get('/redirect', async (req, res, next) => {
+    const redirectUrl = req.query.url.toString();
+    const html = redirectTemplate();
+    res.setHeader("Cache-Control", "private, no-store");
+    res.type("html").send(html);
+    res.redirect(redirectUrl);
+});
+
+app.get('/auth', authMiddleware, showInitDataMiddleware);
+app.get('/sub', authMiddleware, getSubMiddleware);
+
+app.listen(parseInt(process.env.PORT) || 3000);
