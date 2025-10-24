@@ -6,7 +6,7 @@ COPY package*.json ./
 RUN npm ci
 
 COPY apps-page/package*.json ./webapp/
-RUN cd webapp && npm ci
+RUN cd apps-page && npm ci
 
 COPY . .
 RUN npm run build:client
