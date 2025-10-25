@@ -26,4 +26,4 @@ COPY package*.json ./
 RUN npm ci --omit=dev
 
 EXPOSE $HTTP_PORT
-CMD ["node", "server/dist/server.js"]
+CMD ["node", "server/dist/index.js"]
