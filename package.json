@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build:client": "cd apps-page && npm ci && npm run build",
-    "build:server": "tsc",
+    "build:server": "tsc -p tsconfig.json",
     "build": "npm run build:client && npm run build:server",
     "start": "NODE_ENV=production node server/dist/server.js"
   },
