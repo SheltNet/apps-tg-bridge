@@ -2,9 +2,6 @@
   "name": "shelt-test-telegram-server",
   "main": "src/index.ts",
   "private": true,
-  "devDependencies": {
-    "@types/express": "^5.0.3"
-  },
   "scripts": {
     "build:client": "cd apps-page && npm ci && npm run build",
     "build:server": "tsc",
@@ -14,12 +11,12 @@
   "peerDependencies": {
     "typescript": "^5"
   },
+  "devDependencies": {
+    "@types/express": "^5.0.4"
+  },
   "dependencies": {
     "@tma.js/init-data-node": "^2.0.3",
-    "@tma.js/sdk": "^3.0.8",
-    "@types/cors": "^2.8.19",
     "axios": "^1.12.2",
-    "cors": "^2.8.5",
     "dotenv": "^17.2.3",
     "express": "^5.1.0"
   }

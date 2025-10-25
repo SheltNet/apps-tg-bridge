@@ -4,8 +4,7 @@ import axios from "axios";
 import * as path from "node:path";
 import * as fs from "node:fs";
 import {AppState} from "../apps-page/src/models.ts";
-import {InitData} from "@tma.js/sdk";
-import {parse, validate} from "@tma.js/init-data-node";
+import {parse, validate, type InitData} from "@tma.js/init-data-node";
 
 function setInitData(res: Response, initData: InitData): void {
     res.locals.initData = initData;
@@ -87,11 +86,9 @@ app.get("/", async (req, res, next) => {
 });
 
 app.get('/redirect', async (req, res, next) => {
-    const redirectUrl = req.query.url.toString();
     const html = redirectTemplate();
     res.setHeader("Cache-Control", "private, no-store");
     res.type("html").send(html);
-    res.redirect(redirectUrl);
 });
 
 app.get('/auth', authMiddleware, showInitDataMiddleware);
