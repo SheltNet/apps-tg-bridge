@@ -10,7 +10,7 @@ RUN cd apps-page bun ci
 
 COPY . .
 RUN bun run bun:build:client
-RUN bun run bun:build:server
+RUN bun run build:server
 
 # ---- runtime ----
 FROM oven/bun:alpine AS runner
