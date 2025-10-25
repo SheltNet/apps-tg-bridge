@@ -1,5 +1,5 @@
 # ---- build ----
-FROM node:20-alpine AS build
+FROM node:22.20.0-alpine AS build
 WORKDIR /app
 
 COPY package*.json ./
@@ -13,7 +13,7 @@ RUN npm run build:client
 RUN npm run build:server
 
 # ---- runtime ----
-FROM node:20-alpine AS runner
+FROM node:22.20.0-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production \
     IS_DOCKER=true \
