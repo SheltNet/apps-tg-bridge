@@ -1,0 +1,29 @@
+# ---- build ----
+FROM oven/bun:alpine AS build
+WORKDIR /app
+
+COPY package*.json ./
+RUN bun ci
+
+COPY apps-page/package*.json ./webapp/
+RUN cd webapp && bun ci
+
+COPY . .
+RUN bun run build:client
+RUN bun run build:server
+
+# ---- runtime ----
+FROM oven/bun:alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production \
+    IS_DOCKER=true \
+    HTTP_PORT=3000
+
+COPY --from=build /app/webapp/dist ./dist
+COPY --from=build /app/server/dist ./server/dist
+
+COPY package*.json ./
+RUN bun ci --omit=dev
+
+EXPOSE $HTTP_PORT
+CMD ["node", "server/dist/server.js"]
