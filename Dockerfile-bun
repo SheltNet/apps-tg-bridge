@@ -9,8 +9,8 @@ COPY apps-page/package*.json ./apps-page/
 RUN cd apps-page bun ci
 
 COPY . .
-RUN bun run build:client
-RUN bun run build:server
+RUN bun run bun:build:client
+RUN bun run bun:build:server
 
 # ---- runtime ----
 FROM oven/bun:alpine AS runner
