@@ -8,10 +8,8 @@
     "build": "npm run build:client && npm run build:server",
     "start": "NODE_ENV=production node server/dist/server.js",
 
-    "bun:build:client": "cd apps-page && npm ci && npm run build",
-    "bun:build:server": "tsc -p tsconfig.json",
-    "bun:build": "npm run build:client && npm run build:server",
-    "bun:start": "NODE_ENV=production node server/dist/server.js"
+    "bun:build:client": "cd apps-page && bun ci && bun run build",
+    "bun:build": "bun run build:client && bun run build:server",
   },
   "peerDependencies": {
     "typescript": "^5"
