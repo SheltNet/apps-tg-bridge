@@ -71,8 +71,8 @@ function safeJson(obj: any) {
         .replace(/\u2029/g, "\\u2029");
 }
 
-app.use("/assets", express.static(path.join(distDir, "assets"), {immutable: true, maxAge: "1y"}));
-app.use("/lang", express.static(path.join(distDir, "lang"), {immutable: true, maxAge: "1y"}));
+app.use("/assets", express.static(path.join(distDir, "assets")));
+app.use("/lang", express.static(path.join(distDir, "lang")));
 app.get("/", async (req, res, next) => {
     try {
         const state: AppState = JSON.parse(configFile().toString());
