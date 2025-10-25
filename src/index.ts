@@ -3,7 +3,7 @@ import {configDotenv} from "dotenv";
 import axios from "axios";
 import * as path from "node:path";
 import * as fs from "node:fs";
-import {parse, validate, type InitData} from "@tma.js/init-data-node";
+import {type InitData, parse, validate} from "@tma.js/init-data-node";
 import {AppState} from "./models";
 
 function setInitData(res: Response, initData: InitData): void {
@@ -94,4 +94,6 @@ app.get('/redirect', async (req, res, next) => {
 app.get('/auth', authMiddleware, showInitDataMiddleware);
 app.get('/sub', authMiddleware, getSubMiddleware);
 
-app.listen(parseInt(process.env.PORT) || 3000);
+const port = parseInt(process.env.PORT) || 3000;
+console.log(`Listening on port ${port}`);
+app.listen(port);
