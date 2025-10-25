@@ -14,16 +14,6 @@
     "allowImportingTsExtensions": true
   },
   "include": [
-    "src/*",
-    "src/*/*",
-    "src/*/*/*",
-    "data/*"
-  ],
-  "exclude": [
-    "node_modules",
-    "./node_modules",
-    "./node_modules/*",
-    "./node_modules/@types/node/index.d.ts",
-    "apps-page"
+    "src"
   ]
 }
