@@ -5,8 +5,8 @@ WORKDIR /app
 COPY package*.json ./
 RUN bun ci
 
-COPY apps-page/package*.json ./webapp/
-RUN cd webapp && bun ci
+COPY apps-page/package*.json ./apps-page/
+RUN cd apps-page bun ci
 
 COPY . .
 RUN bun run build:client
@@ -19,8 +19,8 @@ ENV NODE_ENV=production \
     IS_DOCKER=true \
     HTTP_PORT=3000
 
-COPY --from=build /app/webapp/dist ./dist
-COPY --from=build /app/server/dist ./server/dist
+COPY --from=build /app/apps-page/dist ./dist
+COPY --from=build /app/dist ./server/dist
 
 COPY package*.json ./
 RUN bun ci --omit=dev

@@ -10,10 +10,7 @@
     "esModuleInterop": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
-    "noEmit": true,
-    "allowImportingTsExtensions": true
   },
-  "include": [
-    "src"
-  ]
+  "exclude": ["apps-page"],
+  "include": ["src"]
 }

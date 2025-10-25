@@ -3,8 +3,8 @@ import {configDotenv} from "dotenv";
 import axios from "axios";
 import * as path from "node:path";
 import * as fs from "node:fs";
-import {AppState} from "../apps-page/src/models.ts";
 import {parse, validate, type InitData} from "@tma.js/init-data-node";
+import {AppState} from "./models";
 
 function setInitData(res: Response, initData: InitData): void {
     res.locals.initData = initData;
