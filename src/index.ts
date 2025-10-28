@@ -6,6 +6,14 @@ import * as fs from "node:fs";
 import {type InitData, parse, validate} from "@tma.js/init-data-node";
 import {AppState} from "./models";
 
+configDotenv();
+
+const apiUrl = process.env.API_URL;
+const subUrl = process.env.SUB_URL;
+const apiKey = process.env.API_KEY;
+const port = Number(process.env.PORT) || 3000;
+const botToken = process.env.BOT_TOKEN;
+
 function setInitData(res: Response, initData: InitData): void {
     res.locals.initData = initData;
 }
@@ -20,7 +28,7 @@ const authMiddleware: RequestHandler = (req, res, next) => {
     switch (authType) {
         case 'tma':
             try {
-                validate(authData, token, {expiresIn: 3600});
+                validate(authData, botToken, {expiresIn: 3600});
                 setInitData(res, parse(authData));
                 return next();
             } catch (e) {
@@ -40,21 +48,19 @@ const showInitDataMiddleware: RequestHandler = (_req, res, next) => {
 };
 
 const getSubMiddleware: RequestHandler = async (req, res, next) => {
-    let subUrl: string = null;
+    let subscriptionUrl: string = null;
     try {
-        const userResponse = await axios.get(`${process.env.BASE_URL}/users/tgId/${getInitData(res).user.id}`,
-            {headers: {'X-API-KEY': process.env.API_KEY}})
+        const userResponse = await axios.get(`${apiUrl}/users/tgId/${getInitData(res).user.id}`,
+            {headers: {'X-API-KEY': apiKey}})
         console.log(userResponse);
-        subUrl = `${process.env.BASE_URL}/sub/${userResponse.data.response.id}`;
+        subscriptionUrl = `${subUrl}/${userResponse.data.response.id}`;
     } catch (e) {
         console.error(e);
     }
 
-    res.send(subUrl);
+    res.send(subscriptionUrl);
 };
 
-configDotenv()
-const token = process.env.BOT_TOKEN;
 const app = express();
 
 const distDir = path.resolve("apps-page/dist");
@@ -94,6 +100,5 @@ app.get('/redirect', async (req, res, next) => {
 app.get('/auth', authMiddleware, showInitDataMiddleware);
 app.get('/sub', authMiddleware, getSubMiddleware);
 
-const port = parseInt(process.env.PORT) || 3000;
 console.log(`Listening on port ${port}`);
 app.listen(port);
