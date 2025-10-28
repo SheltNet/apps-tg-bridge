@@ -15,7 +15,7 @@
     "typescript": "^5"
   },
   "devDependencies": {
-    "@types/express": "^5.0.4"
+    "@types/express": "^5.0.5"
   },
   "dependencies": {
     "@tma.js/init-data-node": "^2.0.3",
