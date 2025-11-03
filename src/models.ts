@@ -51,3 +51,33 @@ export interface AppState {
     supportedLocales: string[];
     defaultLocale: string;
 }
+
+export enum UserStatus {
+    NOT_REGISTERED = "NOT_REGISTERED",
+    ACTIVE = "ACTIVE",
+    EXPIRED = "EXPIRED",
+    DISABLED = "DISABLED",
+    EXHAUSTED = "EXHAUSTED"
+}
+
+export interface UserDto {
+    id: string;
+    telegramId: number;
+    title?: string;
+    status: UserStatus;
+    expiredAt?: number;
+    totalTraffic?: number;
+    download: number;
+    upload: number;
+}
+
+export interface UserInfo {
+    user?: UserDto;
+    sub?: string;
+}
+
+export interface ApiResponse<T> {
+    response?: T;
+    error?: any;
+    success: boolean;
+}

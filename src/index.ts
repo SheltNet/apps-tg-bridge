@@ -4,7 +4,7 @@ import axios from "axios";
 import * as path from "node:path";
 import * as fs from "node:fs";
 import {type InitData, parse, validate} from "@tma.js/init-data-node";
-import {AppState} from "./models";
+import {ApiResponse, AppState, UserDto, UserInfo} from "./models";
 
 configDotenv();
 
@@ -47,18 +47,23 @@ const showInitDataMiddleware: RequestHandler = (_req, res, next) => {
     res.json(initData);
 };
 
-const getSubMiddleware: RequestHandler = async (req, res, next) => {
-    let subscriptionUrl: string = null;
+const getInfoMiddleware: RequestHandler = async (req, res, next) => {
+    let userInfo: UserInfo = null;
     try {
-        const userResponse = await axios.get(`${apiUrl}/users/tgId/${getInitData(res).user.id}`,
+        const userResponse = await axios.get<ApiResponse<UserDto>>(`${apiUrl}/users/tgId/${getInitData(res).user.id}`,
             {headers: {'X-API-KEY': apiKey}})
         console.log(userResponse);
-        subscriptionUrl = `${subUrl}/${userResponse.data.response.id}`;
+
+        const userDto = userResponse.data.response;
+        userInfo = {
+            user: userDto,
+            sub: userDto ? `${subUrl}/${userDto.id}` : null,
+        }
     } catch (e) {
         console.error(e);
     }
 
-    res.send(subscriptionUrl);
+    res.send(userInfo);
 };
 
 const app = express();
@@ -98,7 +103,7 @@ app.get('/redirect', async (req, res, next) => {
 });
 
 app.get('/auth', authMiddleware, showInitDataMiddleware);
-app.get('/sub', authMiddleware, getSubMiddleware);
+app.get('/info', authMiddleware, getInfoMiddleware);
 
 console.log(`Listening on port ${port}`);
 app.listen(port);
