@@ -6,7 +6,7 @@ COPY package*.json ./
 RUN bun ci
 
 COPY apps-page/package*.json ./apps-page/
-RUN cd apps-page bun ci
+RUN cd apps-page && bun ci
 
 COPY . .
 RUN bun run bun:build:client
