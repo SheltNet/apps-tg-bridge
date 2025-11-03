@@ -9,7 +9,7 @@ on:
 env:
   REGISTRY: ghcr.io
   IMAGE_OWNER: ${{ github.repository_owner }}
-  IMAGE_NAME: apps-bridge
+  IMAGE_NAME: apps-tg-bridge
 
 jobs:
   docker:
