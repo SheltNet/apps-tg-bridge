@@ -6,7 +6,7 @@
     "build:client": "cd apps-page && npm ci && npm run build",
     "build:server": "tsc -p tsconfig.json",
     "build": "npm run build:client && npm run build:server",
-    "start": "NODE_ENV=production node server/dist/server.js",
+    "start": "NODE_ENV=production node dist/index.js",
 
     "bun:build:client": "cd apps-page && bun ci && bun run build",
     "bun:build": "bun run bun:build:client && bun run build:server"
