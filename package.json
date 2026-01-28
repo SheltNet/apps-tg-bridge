@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@tma.js/init-data-node": "^2.0.3",
-    "axios": "^1.12.2",
+    "axios": "^1.13.4",
     "dotenv": "^17.2.3",
     "express": "^5.1.0"
   }
