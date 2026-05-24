@@ -18,6 +18,7 @@ jobs:
           submodules: recursive
           ssh-key: ${{ secrets.SUBMODULE_SSH_KEY }}
           ssh-strict: true
+          ssh-known-hosts: ${{ secrets.SSH_KNOWN_HOSTS }}
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
