@@ -9,7 +9,7 @@ COPY apps-page/package*.json ./apps-page/
 RUN cd apps-page && npm ci
 
 COPY . .
-RUN npm run build:client
+RUN cd apps-page && npm run build
 RUN npm run build:server
 
 # ---- runtime ----

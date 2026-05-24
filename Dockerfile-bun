@@ -3,13 +3,14 @@ FROM oven/bun:alpine AS build
 WORKDIR /app
 
 COPY package*.json ./
+COPY bun.lock ./
 RUN bun ci
 
 COPY apps-page/package*.json ./apps-page/
 RUN cd apps-page && bun ci
 
 COPY . .
-RUN bun run bun:build:client
+RUN cd apps-page && bun run build
 RUN bun run build:server
 
 # ---- runtime ----

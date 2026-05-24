@@ -7,20 +7,19 @@
     "build:server": "tsc -p tsconfig.json",
     "build": "npm run build:client && npm run build:server",
     "start": "NODE_ENV=production node dist/index.js",
-
+    "test": "npm run build:server && node --test test/*.test.js",
+    "smoke:test": "node scripts/docker-smoke-test.mjs",
     "bun:build:client": "cd apps-page && bun ci && bun run build",
     "bun:build": "bun run bun:build:client && bun run build:server"
   },
   "peerDependencies": {
-    "typescript": "^5"
+    "typescript": "^5.9.3"
   },
   "devDependencies": {
-    "@types/express": "^5.0.4"
+    "@types/express": "^5.0.6"
   },
   "dependencies": {
-    "@tma.js/init-data-node": "^2.0.3",
-    "axios": "^1.12.2",
-    "dotenv": "^17.2.3",
-    "express": "^5.1.0"
+    "@tma.js/init-data-node": "^2.0.7",
+    "express": "^5.2.1"
   }
 }

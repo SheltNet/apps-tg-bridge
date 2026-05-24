@@ -1,15 +1,18 @@
 # shelt-test-telegram-server
 
-To install dependencies:
-
+## Install
 ```bash
-bun install
+npm ci
 ```
 
-To run:
+## Run
+Set `API_URL`, `SUB_URL`, `API_KEY`, `BOT_TOKEN`, then:
 
 ```bash
-bun run index.ts
+npm start
 ```
 
-This project was created using `bun init` in bun v1.3.0. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+## Test
+```bash
+npm test
+```
