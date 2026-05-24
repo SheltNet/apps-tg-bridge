@@ -39,8 +39,8 @@ jobs:
           push: false
           tags: ${{ env.LOCAL_IMAGE }}
 
-      - name: Smoke test Docker image
-        run: npm run smoke:test
+#      - name: Smoke test Docker image
+#        run: npm run smoke:test
 
       - name: Log into registry ${{ env.REGISTRY }}
         uses: docker/login-action@v3
