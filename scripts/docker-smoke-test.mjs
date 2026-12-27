@@ -29,7 +29,7 @@ writeFileSync('data/app-config.json', JSON.stringify({
 const mockApi = createServer((req, res) => {
   if (
     req.url === '/users/tgId/777' &&
-    req.headers['x-api-key'] === apiKey
+    req.headers['authorization'] === `Bearer ${apiKey}`
   ) {
     res.writeHead(200, {
       'content-type': 'application/json',

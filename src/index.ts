@@ -99,7 +99,7 @@ const getInfoMiddleware = (fetchImpl: typeof fetch): RequestHandler => async (_r
 
     try {
         const response = await fetchImpl(`${apiUrl}/users/tgId/${initData.user.id}`, {
-            headers: {'X-API-KEY': apiKey},
+            headers: {'Authorization': `Bearer ${apiKey}`},
         });
 
         if (!response.ok) {

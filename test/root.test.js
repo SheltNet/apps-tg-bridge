@@ -255,7 +255,7 @@ test('GET /info returns upstream user data', async () => {
     staticRoots: [],
     fetchImpl: async (url, config) => {
       assert.equal(url, 'https://api.example.test/users/tgId/777');
-      assert.equal(config.headers['X-API-KEY'], 'test-api-key');
+      assert.equal(config.headers['Authorization'], 'Bearer test-api-key');
       return {
         ok: true,
         json: async () => ({response: {id: 'sub-1'}}),
