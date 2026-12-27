@@ -1,0 +1,16 @@
+services:
+  apps-tg-bridge:
+    image: ${IMAGE:-gitea.mlgt.ru/sheltnet/apps-tg-bridge:latest}
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      HTTP_PORT: "3000"
+
+    ports:
+      - "${HTTP_PORT:-3000}:3000"
+
+    volumes:
+      - ./data:/app/data:ro
