@@ -8,7 +8,7 @@
     "build": "npm run build:client && npm run build:server",
     "start": "NODE_ENV=production node dist/index.js",
     "test": "npm run build:server && node --test test/*.test.js",
-    "smoke:test": "node scripts/docker-smoke-test.mjs"
+    "smoke:test": "docker run --rm -i --network none --entrypoint node \"${SMOKE_IMAGE:-apps-tg-bridge:smoke}\" --input-type=module - < scripts/docker-smoke-test.mjs"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
