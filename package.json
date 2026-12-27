@@ -8,9 +8,7 @@
     "build": "npm run build:client && npm run build:server",
     "start": "NODE_ENV=production node dist/index.js",
     "test": "npm run build:server && node --test test/*.test.js",
-    "smoke:test": "node scripts/docker-smoke-test.mjs",
-    "bun:build:client": "cd apps-page && bun ci && bun run build",
-    "bun:build": "bun run bun:build:client && bun run build:server"
+    "smoke:test": "node scripts/docker-smoke-test.mjs"
   },
   "peerDependencies": {
     "typescript": "^5.9.3"
