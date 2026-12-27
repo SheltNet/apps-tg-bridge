@@ -1,6 +1,6 @@
 {
-  "name": "shelt-test-telegram-server",
-  "main": "src/index.ts",
+  "name": "shelt-apps-tg-bridge",
+  "main": "dist/index.js",
   "private": true,
   "scripts": {
     "build:client": "cd apps-page && npm ci && npm run build",
@@ -10,14 +10,14 @@
     "test": "npm run build:server && node --test test/*.test.js",
     "smoke:test": "node scripts/docker-smoke-test.mjs"
   },
-  "peerDependencies": {
-    "typescript": "^5.9.3"
-  },
   "devDependencies": {
-    "@types/express": "^5.0.6"
+    "@types/express": "^5.0.6",
+    "typescript": "5.9.3"
   },
   "dependencies": {
     "@tma.js/init-data-node": "^2.0.7",
     "express": "^5.2.1"
-  }
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "Telegram Mini App bridge for SheltNet."
 }
