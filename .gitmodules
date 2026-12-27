@@ -1,4 +1,4 @@
 [submodule "apps-page"]
 	path = apps-page
-	url = git@gitea.mlgt.ru:SheltNet/apps-page.git
+	url = ../apps-page.git
 	branch = master
