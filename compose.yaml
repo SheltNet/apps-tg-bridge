@@ -1,6 +1,9 @@
 services:
   apps-tg-bridge:
     image: ${IMAGE:-gitea.mlgt.ru/sheltnet/apps-tg-bridge:latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
     restart: unless-stopped
 
     env_file:
