@@ -1,0 +1,14 @@
+{
+  "branding": {
+    "name": "SheltNet",
+    "supportUrl": "https://t.me/example_support"
+  },
+  "platforms": {},
+  "platformKeys": [],
+  "currentPlatform": null,
+  "loading": false,
+  "locale": "en",
+  "translations": {},
+  "supportedLocales": ["en"],
+  "defaultLocale": "en"
+}
